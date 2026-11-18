@@ -1,0 +1,171 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --line: #333;
+  --header-bg: #d4d4d4;
+  --action-bg: #bdbdbd;
+  --row-bg: #eeeeee;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #111;
+  background: #fff;
+  margin: 0;
+  padding: 1.5rem 1rem;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+}
+
+.app-title {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  border-bottom: 1px solid var(--line);
+}
+
+.content {
+  padding: 1.5rem 2rem 2rem;
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #fff;
+  font: inherit;
+}
+
+input,
+select {
+  height: 2rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f0f0f0;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.actions button {
+  margin-left: auto;
+}
+
+#error {
+  margin: 1rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #b91c1c;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+table {
+  width: 100%;
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th,
+td {
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  font-weight: 400;
+}
+
+thead th {
+  background: var(--header-bg);
+}
+
+th + th,
+td + td {
+  border-left: 1px solid #fff;
+}
+
+.col-name { width: 52%; }
+.col-sku { width: 22%; }
+.col-price { width: 16%; }
+.col-action { width: 10%; }
+
+thead th.col-action {
+  background: var(--action-bg);
+}
+
+tbody tr:nth-child(odd) {
+  background: var(--row-bg);
+}
+
+td:last-child {
+  text-align: center;
+}
+
+.delete-btn {
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23111'%3E%3Cpath d='M9 3h6l1 1h4v2H4V4h4l1-1zM6 8h12l-1 13H7L6 8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  vertical-align: middle;
+}
+
+.delete-btn:hover {
+  background-color: #ddd;
+}

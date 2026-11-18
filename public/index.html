@@ -1,32 +1,61 @@
-<h1>Product Manager</h1>
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <h1 class="app-title">Product Manager</h1>
 
-<form id="productForm">
-  <input id="name" placeholder="Produktnamn" required>
-  <input id="price" type="number" min="0.01" step="0.01" placeholder="Pris" required>
-  <input id="sku" placeholder="SKU" required>
-  <select id="category" required>
-    <option value="">Välj kategori</option>
-  </select>
-  <textarea id="description" placeholder="Beskrivning" required></textarea>
-  <button type="submit">Lägg till produkt</button>
-</form>
+    <main class="content">
+      <h2>Produktadministration</h2>
 
-<p id="error" role="alert" hidden></p>
+      <!-- HTML:s inbyggda validering: required, type="number" och min -->
+      <form id="productForm" class="form-grid">
+        <div class="field">
+          <label for="name">Produktnamn</label>
+          <input id="name" name="name" type="text" required>
+        </div>
 
-<input id="search" type="search" placeholder="Sök produkt">
+        <div class="field">
+          <label for="price">Pris</label>
+          <input id="price" name="price" type="number" min="0.01" step="0.01" required>
+        </div>
 
-<table>
-  <thead><tr><th>Produkt</th><th>SKU</th><th>Kategori</th><th>Pris</th><th></th></tr></thead>
-  <tbody id="productTable"></tbody>
-</table>
+        <div class="field">
+          <label for="sku">SKU</label>
+          <input id="sku" name="sku" type="text" required>
+        </div>
 
-<dialog id="detailsDialog">
-  <h2 id="dName"></h2>
-  <p>Pris: <span id="dPrice"></span></p>
-  <p>SKU: <span id="dSku"></span></p>
-  <p>Kategori: <span id="dCategory"></span></p>
-  <p id="dDescription"></p>
-  <button id="closeDialog">Stäng</button>
-</dialog>
+        <div class="field full">
+          <label for="description">Beskrivning</label>
+          <textarea id="description" name="description" rows="8" required></textarea>
+        </div>
 
-<script type="module" src="js/app.js"></script>
+        <div class="actions full">
+          <button type="submit">Lägg till produkt</button>
+        </div>
+      </form>
+
+      <p id="error" role="alert" hidden></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th class="col-name">Produkt</th>
+            <th class="col-sku">SKU</th>
+            <th class="col-price">Pris</th>
+            <th class="col-action"></th>
+          </tr>
+        </thead>
+        <tbody id="productTable"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
