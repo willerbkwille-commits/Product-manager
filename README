@@ -1,0 +1,151 @@
+# Product Manager
+
+En webbapplikation för att administrera produkter. Användaren kan se alla produkter, lägga till nya och radera befintliga. Projektet består av en egen backend (Node.js, Express och SQLite) som exponerar ett REST-API, och en frontend i vanlig JavaScript utan ramverk.
+
+Projektet är gjort inom kursen *JavaScript i webbläsaren* (G-nivå).
+
+## Funktioner
+
+- Visa alla produkter i en tabell (namn, SKU, pris)
+- Lägga till en produkt via ett formulär
+- Radera en produkt med papperskorgsknappen
+- Validering i både webbläsaren (HTML) och backend
+- Tydliga felmeddelanden, till exempel vid dubblett av SKU eller när servern inte svarar
+- Data sparas permanent i en SQLite-databas
+
+## Teknik
+
+| Del      | Teknik                                      |
+| -------- | ------------------------------------------- |
+| Backend  | Node.js, Express 5                          |
+| Databas  | SQLite via `better-sqlite3`                 |
+| Frontend | HTML, CSS och vanlig JavaScript (ES-moduler) |
+| Kommunikation | `fetch` med JSON                       |
+
+## Krav
+
+- [Node.js](https://nodejs.org) version 18 eller senare
+- npm (följer med Node.js)
+
+## Installation och start
+
+1. Packa upp projektet och öppna en terminal i projektmappen.
+
+2. Installera beroenden:
+
+   ```bash
+   npm install
+   ```
+
+3. Starta servern:
+
+   ```bash
+   npm start
+   ```
+
+4. Öppna <http://localhost:3000> i webbläsaren.
+
+Databasen skapas automatiskt första gången servern startas. Filen `database/schema.sql` körs då, skapar tabellen `products` och lägger in tre exempelprodukter. Databasfilen `app.db` hamnar i projektets rotmapp. Vill du börja om från början räcker det att stoppa servern, radera `app.db` och starta igen.
+
+Under utveckling kan servern starta om automatiskt när filer ändras:
+
+```bash
+npm run dev
+```
+
+## API
+
+Alla anrop går till `/api/products` och använder JSON.
+
+| Metod  | Rutt                | Beskrivning          | Statuskoder           |
+| ------ | ------------------- | -------------------- | --------------------- |
+| GET    | `/api/products`     | Hämta alla produkter | 200                   |
+| GET    | `/api/products/:id` | Hämta en produkt     | 200, 404              |
+| POST   | `/api/products`     | Skapa en produkt     | 201, 400, 409         |
+| PUT    | `/api/products/:id` | Uppdatera en produkt | 200, 400, 404, 409    |
+| DELETE | `/api/products/:id` | Radera en produkt    | 204, 404              |
+
+Statuskoder som används: `200 OK`, `201 Created`, `204 No Content`, `400 Bad Request` (ogiltig data), `404 Not Found` (produkten finns inte), `409 Conflict` (SKU finns redan) och `500 Internal Server Error`.
+
+### Exempel
+
+Skapa en produkt:
+
+```http
+POST /api/products
+Content-Type: application/json
+
+{
+  "name": "Svart Keps",
+  "price": 149,
+  "sku": "CAP-001",
+  "description": "Justerbar keps i bomull"
+}
+```
+
+Svar `201 Created`:
+
+```json
+{
+  "id": 4,
+  "name": "Svart Keps",
+  "sku": "CAP-001",
+  "price": 149,
+  "description": "Justerbar keps i bomull"
+}
+```
+
+Felsvar har alltid formen `{ "error": "meddelande" }`, till exempel vid en SKU som redan finns (`409`).
+
+## Validering
+
+- **Frontend:** formuläret använder HTML-attributen `required`, `type="number"` och `min`. Det ger snabb återkoppling men kan kringgås.
+- **Backend:** servern kontrollerar alltid att `name`, `sku` och `description` är ifyllda och att `price` är ett tal större än 0. Databasen har dessutom `UNIQUE` på `sku` och `CHECK (price > 0)` som sista skydd.
+
+## Databas
+
+Tabellen `products`:
+
+| Kolumn        | Typ     | Regler                         |
+| ------------- | ------- | ------------------------------ |
+| `id`          | INTEGER | Primärnyckel, räknas upp automatiskt |
+| `name`        | TEXT    | Obligatorisk                   |
+| `sku`         | TEXT    | Obligatorisk, unik             |
+| `price`       | REAL    | Obligatorisk, större än 0      |
+| `description` | TEXT    | Obligatorisk                   |
+
+Alla databasfrågor använder förberedda satser (`?`), vilket skyddar mot SQL-injektion.
+
+## Projektstruktur
+
+```
+.
+├── database/
+│   └── schema.sql        SQL som skapar tabellen och lägger in exempeldata
+├── public/               Frontend som serveras av Express
+│   ├── index.html
+│   ├── css/style.css
+│   └── js/app.js         Hämtar, visar, lägger till och raderar produkter
+├── src/
+│   ├── server.js         Startar Express och kopplar ihop allt
+│   ├── db.js             Databasanslutning (better-sqlite3)
+│   └── routes/
+│       └── products.js   API-rutter för produkter
+├── package.json
+└── package-lock.json
+```
+
+## Hur det hänger ihop
+
+1. Webbläsaren hämtar `index.html`, CSS och JavaScript från `public/` via `express.static`.
+2. `app.js` anropar API:et med `fetch` och sparar svaret i en lista i minnet.
+3. Tabellen byggs med DOM-metoder (`createElement`, `textContent`). Inmatad text tolkas därför aldrig som HTML.
+4. Listan uppdateras först när servern har bekräftat ändringen (201 vid skapande, 204 vid radering), så att det som visas alltid stämmer med databasen.
+
+## Felsökning
+
+| Problem                            | Lösning                                                  |
+| ---------------------------------- | -------------------------------------------------------- |
+| `EADDRINUSE`                       | Port 3000 används redan. Stäng den andra servern.        |
+| `Cannot find module 'express'`     | Kör `npm install`.                                       |
+| Tom lista efter ändrad `schema.sql` | Radera `app.db` och starta om servern.                   |
