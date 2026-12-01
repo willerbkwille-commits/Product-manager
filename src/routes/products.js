@@ -11,7 +11,7 @@ function validate(body) {
       return `${field} krävs`;
     }
   }
-
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
   const p = Number(price);
   if (!Number.isFinite(p) || p <= 0) {
     return 'price måste vara ett positivt tal';
